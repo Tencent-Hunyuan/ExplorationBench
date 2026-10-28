@@ -15,6 +15,8 @@
 &nbsp;&nbsp;
 [![arXiv](https://img.shields.io/badge/arXiv-2609.30199-b31b1b)](https://arxiv.org/abs/2609.30199)
 &nbsp;&nbsp;
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Demo%20Worlds-ffd21e)](https://huggingface.co/datasets/tencent/ExplorationBench)
+&nbsp;&nbsp;
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-10%20frontier%20systems-ffc107)](https://explorationbench.com/#leaderboard)
 &nbsp;&nbsp;
 [![Blog](https://img.shields.io/badge/Blog-EN%20%7C%20%E4%B8%AD%E6%96%87-624aff)](https://explorationbench.com/blog/)
@@ -25,12 +27,15 @@
 
 <p align="center">
     🖥️&nbsp;<a href="https://explorationbench.com"><b>官方网站</b></a>&nbsp;&nbsp;|&nbsp;&nbsp;
+    🤗&nbsp;<a href="https://huggingface.co/datasets/tencent/ExplorationBench"><b>Hugging Face</b></a>&nbsp;&nbsp;|&nbsp;&nbsp;
     📮&nbsp;<a href="#-评测你的模型"><b>评测你的模型</b></a></p>
 
 ---
 
 ## 🔥 新闻
 
+- **2026.10.28**：🤗 两个公开的演示世界以数据集形式发布在Hugging Face上。[[数据集]](https://huggingface.co/datasets/tencent/ExplorationBench)
+- **2026.10.20**：📰 机器之心报道了ExplorationBench。[[文章]](https://finance.sina.com.cn/tech/roll/2026-10-20/doc-inivvsvr7593820.shtml)
 - **2026.10.13**：📣 腾讯AI（Tencent AI）在X上报道了ExplorationBench。[[推文]](https://x.com/TencentAI_News/status/2109904850708512825)
 - **2026.10.08**：💻 本仓库开源，包括评测代码和两个公开的演示世界。
 - **2026.09.30**：📣 腾讯混元在X上发布推文介绍ExplorationBench。[[推文]](https://x.com/TencentHunyuan/status/2105288808929558891)
@@ -129,6 +134,8 @@
 |---|---|---|
 | AlienCode | 5个发现目标、4个示例、5道留出题 | 31个发现目标、70道留出题 |
 | AlienLogic | 3条侧条件、5个示例、5道留出定理（1道不可证） | 24条修改过的规则、70道留出定理（23道不可证） |
+
+演示世界也以数据集形式发布在[Hugging Face](https://huggingface.co/datasets/tencent/ExplorationBench)上。
 
 如需在不公开的评测世界上评测模型，请见[评测你的模型](#-评测你的模型)。
 
