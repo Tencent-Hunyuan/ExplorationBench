@@ -17,12 +17,17 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 DEV = Path(__file__).resolve().parent.parent
 ROOT = DEV.parent
+
+if str(DEV) not in sys.path:
+    sys.path.insert(0, str(DEV))
+from common.run_validity import latest_result
 
 # The run's own name carries the model, which the logic score files don't store.
 NAME = re.compile(
@@ -72,28 +77,31 @@ def milestones(data: dict[str, Any]) -> list[tuple[str, int, int]]:
 
 def runs(sandbox: str, since: str) -> list[dict[str, Any]]:
     found = []
+    variants = {}
     for path in sorted((ROOT / f"logs/{sandbox}/results").glob("eval_results_*.json")):
-        if path.stem.endswith("_redone"):
+        stem = re.sub(r"(?:_redone)+$", "", path.stem)
+        variants.setdefault(stem, []).append(path)
+    for stem, paths in variants.items():
+        source = latest_result(paths)
+        if source is None:
             continue
-        repaired = path.with_name(path.stem + "_redone.json")
-        source = repaired if repaired.exists() else path
         try:
             data = json.loads(source.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        day = day_of(data, path)
+        day = day_of(data, source)
         if since and day < since:
             continue
         scores = milestones(data)
         if not scores:
             continue
-        model, run = named(path.stem)
+        model, run = named(stem)
         found.append({
             "model": model,
             "run": run,
             "effort": (data.get("config") or {}).get("reasoning_effort", "-"),
             "day": day,
-            "repaired": repaired.exists(),
+            "repaired": source.stem != stem,
             "scores": scores,
         })
     return sorted(found, key=lambda row: (row["model"], row["effort"], row["run"]))
